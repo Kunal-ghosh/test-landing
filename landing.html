@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOMSTUDIO - Design Any Space in 3D Instantly and Intelligently</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/Ibrand.ttf" as="font" type="font/ttf" crossorigin>
+    <style>
+        @font-face {
+            font-family: 'IBrand';
+            src: url('assets/fonts/Ibrand.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        body {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        html {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        html::-webkit-scrollbar {
+            display: none;  /* Chrome, Safari and Opera */
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.75rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6366f1;
+            text-decoration: none;
+            font-family: 'Barlow', sans-serif;
+
+        }
+        .logo span {
+            color:black;
+            font-size: 2rem;
+            font-weight: 400;
+            /* color: #6366f1; */
+            text-decoration: none;
+            font-family: 'IBrand', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .globe-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .globe-icon:hover {
+            opacity: 1;
+        }
+
+        .btn-signup {
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .btn-signup.white {
+            background: transparent;
+            color: #4b5563;
+            border-color: #e5e7eb;
+        }
+
+        .btn-signup.white:hover {
+            border-color: #6366f1;
+            color: #6366f1;
+        }
+
+        .btn-signup.purple {
+            background: #6366f1;
+            color: white;
+        }
+
+        .btn-signup.purple:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        /* User Avatar Dropdown */
+        .user-menu-container {
+            position: relative;
+            display: none;
+        }
+
+        .user-avatar-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding: 0;
+            background: transparent;
+        }
+
+        .user-avatar-btn:hover {
+            border-color: #6366f1;
+            transform: scale(1.05);
+        }
+
+        .user-avatar-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            padding: 1rem;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            right: 14px;
+            width: 12px;
+            height: 12px;
+            background: white;
+            transform: rotate(45deg);
+            box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 0.75rem;
+        }
+
+        .dropdown-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .dropdown-user-details {
+            flex: 1;
+        }
+
+        .dropdown-user-name {
+            font-weight: 600;
+            color: #111827;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-user-email {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .dropdown-logout-btn {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-logout-btn:hover {
+            background: #fecaca;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            width: 100%;
+            background-image: url("./assets/images/hero.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-inner {
+            display: flex;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #111827;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary.purple {
+            background: #6366f1;
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary.purple:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary.white {
+            background: white;
+            color: #4b5563;
+            border: 2px solid #e5e7eb;
+        }
+
+        .btn-primary.white:hover {
+            border-color: #6366f1;
+            color: #6366f1;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary.ai-gradient {
+            background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary.ai-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ea580c 0%, #db2777 50%, #7c3aed 100%);
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary.ai-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+        }
+
+        .btn-primary.ai-gradient:hover::before {
+            opacity: 1;
+        }
+
+        /* Before/After Image Comparison */
+        .testContainer {
+            --container-size: 500px;
+            flex: 0 0 auto;
+            width: var(--container-size);
+            height: var(--container-size);
+            min-width: var(--container-size);
+            min-height: var(--container-size);
+            opacity: 0;
+            transform: scale(0.95);
+            animation: scaleIn 1s ease-out 0.8s forwards;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+        }
+
+        .hiddenImage {
+            width: var(--container-size);
+            height: var(--container-size);
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* Both images - exact same size and position */
+        .before-img,
+        .after-img {
+            width: var(--container-size);
+            height: var(--container-size);
+            max-width: none;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* After image container - clips the after image */
+        .featured {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            overflow: hidden;
+        }
+
+        .reveal {
+            height: 100%;
+            border-left: 4px solid #fff;
+            position: absolute;
+            left: 50%;
+            cursor: col-resize;
+            font-size: 2.1rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 3.2rem;
+            z-index: 10;
+        }
+
+        .reveal:after {
+            content: "\2194";
+            display: block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            color: #fff;
+            background: #6366f1;
+            position: absolute;
+            left: -27px;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section.visible {
+            opacity: 1;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #111827;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f3f4f6;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            justify-items: center;
+        }
+
+        .feature-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+        .feature-card:nth-child(7) { animation-delay: 0.7s; }
+
+        .feature-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.2);
+            background-color: #a0a1ffa2 ;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #6366f1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: #4f46e5;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+            color: #111827;
+            text-align: center;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* What Makes It Different Section */
+        .different-features {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .different-feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .different-feature.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .different-feature-content h3 {
+            font-size: 1.75rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .different-feature-content p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            line-height: 1.8;
+        }
+
+        .different-feature-image {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f3f4f6;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 1.1rem;
+            transition: transform 0.5s ease;
+        }
+
+        .different-feature:hover .different-feature-image {
+            transform: scale(1.05);
+        }
+
+        /* Steps Section */
+        .steps-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .steps-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .step-item:nth-child(1) { animation-delay: 0.2s; }
+        .step-item:nth-child(2) { animation-delay: 0.4s; }
+        .step-item:nth-child(3) { animation-delay: 0.6s; }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #6366f1;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 400;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover .step-number {
+            transform: scale(1.15) rotate(5deg);
+            background: #4f46e5;
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .step-content p {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        .steps-image {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f3f4f6;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            position: relative;
+        }
+
+        .play-button {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(99, 102, 241, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+            }
+        }
+
+        .play-button:hover {
+            transform: scale(1.15);
+            background: rgba(99, 102, 241, 1);
+            animation: none;
+        }
+
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 24px solid white;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            margin-left: 4px;
+        }
+
+        /* Templates Section */
+        .template-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 70px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            color: #4b5563;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .filter-btn:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #6366f1;
+            background: #6366f1;
+            color: white;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 0rem;
+            position: relative;
+            /* min-height: 600px; */
+        }
+
+        .template-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f3f4f6;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateX(-50px);
+            text-decoration: none;
+            display: block;
+            position: relative;
+        }
+
+        .template-card.slide-in {
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        .template-card.slide-out {
+            animation: slideOut 0.4s ease-in forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+        }
+
+        .template-card:hover {
+            transform: translateY(-6px) scale(1.03) translateX(0);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .template-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+
+        
+        .view-all-btn {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* User Types Section */
+        .user-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .user-type-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .user-type-card:nth-child(1) { animation-delay: 0.1s; }
+        .user-type-card:nth-child(2) { animation-delay: 0.2s; }
+        .user-type-card:nth-child(3) { animation-delay: 0.3s; }
+        .user-type-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .user-type-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .user-type-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f3f4f6;
+        }
+
+        .user-type-content {
+            padding: 1.5rem;
+        }
+
+        .user-type-content h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #111827;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            border-radius: 24px;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .final-cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #111827;
+            letter-spacing: -0.02em;
+        }
+
+        .final-cta-content p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .final-cta-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .cta-image {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f3f4f6;
+            aspect-ratio: 4/3;
+        }
+
+        .cta-image.large {
+            grid-column: 1 / -1;
+        }
+
+        .cta-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: #9ca3af;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .copyright {
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .testContainer {
+                --container-size: 400px;
+                width: var(--container-size);
+                min-width: auto;
+                max-width: 100%;
+                height: var(--container-size);
+                min-height: var(--container-size);
+            }
+
+            .hiddenImage {
+                width: var(--container-size);
+                height: var(--container-size);
+            }
+
+            .before-img,
+            .after-img {
+                width: var(--container-size);
+                height: var(--container-size);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .different-feature {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .templates-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .final-cta {
+                padding: 2rem;
+            }
+
+            .final-cta-content h2 {
+                font-size: 2rem;
+            }
+        }
+
+
+
+        .tools-section {
+            padding: 80px 20px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        /* Grid Layout */
+        .tools-grid {
+            display: flex;
+            gap: 24px;
+            max-width: 900px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Individual Card */
+        .tool-card {
+            background: #f8f8f8; /* Very light grey background for the card itself, based on image */
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            width: 400px; /* Fixed width to match aspect ratio */
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Image Placeholder */
+        .card-image-placeholder {
+            width: 100%;
+            height: 220px;
+            background-color: #636363; /* Dark grey */
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            color: #6b7280; /* Gray text */
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        /* List Styling */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            color: #6b7280;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        /* Custom Triangle Icon using CSS Borders */
+        .triangle-icon {
+            width: 0; 
+            height: 0; 
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 8px solid #7B61FF; /* The purple brand color */
+            margin-top: 5px; /* Adjust alignment with text */
+            flex-shrink: 0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .tools-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo"><span>interio</span>3D</a>
+            <ul class="nav-links">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#templates">Templates</a></li>
+                <li><a href="#use-cases">Use Cases</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+            </ul>
+            <div class="nav-right">
+                <svg class="globe-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <!-- Auth buttons (shown when logged out) -->
+                <div id="auth-buttons">
+                    <a href="login.html" class="btn-signup white">Sign In</a>
+                    <a href="login.html" class="btn-signup purple">Sign Up</a>
+                </div>
+                <!-- User menu (shown when logged in) -->
+                <div id="user-menu" class="user-menu-container">
+                    <button class="user-avatar-btn" onclick="toggleUserDropdown(event)">
+                        <img id="user-avatar" src="" alt="User">
+                    </button>
+                    <div id="user-dropdown" class="user-dropdown">
+                        <div class="dropdown-user-info">
+                            <img id="dropdown-avatar" class="dropdown-avatar" src="" alt="User">
+                            <div class="dropdown-user-details">
+                                <div id="user-name" class="dropdown-user-name"></div>
+                                <div id="user-email" class="dropdown-user-email"></div>
+                            </div>
+                        </div>
+                        <button onclick="logout()" class="dropdown-logout-btn">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <h1>Design interiors in 2D & 3D faster and smarter</h1>
+                <p>Create floor plans, visualize in 3D, and design faster with AI-powered tools.</p>
+                <div class="cta-buttons">
+                    <a href="index-3d-yolov8.html" class="btn-primary purple">Get Started</a>
+                    <!-- <a href="ai-auto-layout.html" class="btn-primary ai-gradient">✨ AI Auto Layout</a> -->
+                    <a href="index-3d-yolov8.html" class="btn-primary white">Try a Template</a>
+                </div>
+            </div>
+            <!-- <div class="testContainer">
+                <div class="hiddenImage">
+                    <img class="before-img" src="./assets/images/Layer3.png" alt="Before" />
+                    <div class="featured">
+                        <img class="after-img" src="./assets/images/Layer4.png" alt="After" />
+                    </div>
+                    <div class="reveal"></div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Everything you need to start designing -->
+    <section class="section">
+        <h2 class="section-title">Everything you need to start designing</h2>
+        <div class="features-grid">
+            <a href="2d-floor-plan.html" class="feature-card">
+                <div class="feature-icon">✏️</div>
+                <h3>Start with a Template</h3>
+                <p>Ready-made layouts to customize quickly.</p>
+            </a>
+            <a href="index-3d-yolov8.html" class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Draw a 2D Floor Plan</h3>
+                <p>Create precise layouts and convert them to 3D.</p>
+            </a>
+            <a href="index-3d-yolov8.html" class="feature-card">
+                <div class="feature-icon">🏠</div>
+                <h3>Design in 3D</h3>
+                <p>Build and customize rooms visually.</p>
+            </a>
+            <a href="index-3d-yolov8.html" class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Generate with AI</h3>
+                <p>Let AI create smart layouts for you.</p>
+            </a>
+            <!-- <a href="index-3d-yolov8.html" class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>3D Floor Planning</h3>
+                <p>Build rooms directly with smart snapping.</p>
+            </a>
+            <a href="2d-floor-plan.html" class="feature-card">
+                <div class="feature-icon">📏</div>
+                <h3>Create 2D Floor Plan From Scratch</h3>
+                <p>Sketch layouts with precise 2D tools.</p>
+            </a>
+            <a href="2d-floor-plan.html" class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Start with 2D Templates</h3>
+                <p>Pick a layout and edit easily.</p>
+            </a> -->
+        </div>
+    </section>
+
+
+
+    <section class="tools-section">
+        <h2 class="section-title">Built-in tools that do more for you</h2>
+
+        <div class="tools-grid">
+            
+            <div class="tool-card">
+                <div class="card-image-placeholder"></div>
+                <h3 class="card-title">Material Cost Estimate</h3>
+                <p class="card-desc">Get clear cost estimates based on your area, materials, and design.</p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="triangle-icon"></div>
+                        Area- and material-based breakdown
+                    </li>
+                    <li>
+                        <div class="triangle-icon"></div>
+                        Transparent cost insights as you design
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tool-card">
+                <div class="card-image-placeholder"></div>
+                <h3 class="card-title">AI Auto Layout</h3>
+                <p class="card-desc">Automatically generate smart room layouts to start faster and explore options.</p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="triangle-icon"></div>
+                        Intelligent room arrangement
+                    </li>
+                    <li>
+                        <div class="triangle-icon"></div>
+                        Smart furniture placement
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- What makes it different? -->
+    <section class="section">
+        <h2 class="section-title">What makes it different?</h2>
+        <div class="different-features">
+            <div class="different-feature">
+                <div class="different-feature-content">
+                    <h3>Auto 3D Placement with AI Object Detection</h3>
+                    <p>Our advanced AI identifies objects from photos and automatically places accurate 3D models in your design. Simply upload an image, and watch as our AI intelligently recognizes furniture, decor, and architectural elements, then places them in your 3D space with perfect positioning.</p>
+                </div>
+                <div class="different-feature-image">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🛋️</div>
+                        <div>AI Object Detection</div>
+                    </div>
+                </div>
+            </div>
+            <div class="different-feature">
+                <div class="different-feature-content">
+                    <h3>Wall-Based AI Placement</h3>
+                    <p>Experience intelligent wall-mounted object placement with precise rotation, height, and depth control. Our AI understands spatial relationships and automatically aligns objects to walls, ensuring perfect placement every time.</p>
+                </div>
+                <div class="different-feature-image">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📺</div>
+                        <div>Wall-Based Placement</div>
+                    </div>
+                </div>
+            </div>
+            <div class="different-feature">
+                <div class="different-feature-content">
+                    <h3>Node-Based 2D Floor Plan + Instant 3D</h3>
+                    <p>Sketch your 2D layouts using intelligent nodes that automatically transform into detailed 3D models. Our node-based system makes floor planning intuitive while instantly generating photorealistic 3D visualizations.</p>
+                </div>
+                <div class="different-feature-image">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📐</div>
+                        <div>2D to 3D Conversion</div>
+                    </div>
+                </div>
+            </div>
+            <div class="different-feature">
+                <div class="different-feature-content">
+                    <h3>True 3D Lighting Controls</h3>
+                    <p>Add spotlights, point lights, or ambient setups and adjust intensity, warmth, shadows, and reflections with professional-grade controls. Create the perfect atmosphere for any space with realistic lighting that brings your designs to life.</p>
+                </div>
+                <div class="different-feature-image">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">💡</div>
+                        <div>3D Lighting Controls</div>
+                    </div>
+                </div>
+            </div>
+            <div class="different-feature">
+                <div class="different-feature-content">
+                    <h3>Multi-Part Model Coloring</h3>
+                    <p>Select and restyle individual parts of any 3D object with precision. Customize colors, materials, and finishes on specific components, giving you complete control over every detail of your design.</p>
+                </div>
+                <div class="different-feature-image">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🎨</div>
+                        <div>Multi-Part Coloring</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design your space in 3 simple steps -->
+    <section class="section">
+        <h2 class="section-title">Design your space in 3 simple steps</h2>
+        <div class="steps-container">
+            <div class="steps-content">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Choose Your Starting Point</h3>
+                        <p>Start from a template, upload a floor plan, or begin with a blank canvas. Our platform adapts to your workflow.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Design with AI Assistance</h3>
+                        <p>Let our AI help you place furniture, adjust layouts, and optimize your space. Or take full control with our intuitive tools.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Visualize & Share</h3>
+                        <p>Render photorealistic images, create virtual tours, and share your designs with clients, contractors, or friends.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="steps-image">
+                <div class="play-button"></div>
+                <div style="position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.5); color: white; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.9rem;">
+                    Design Interface Preview
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Start with a ready-made template -->
+    <section class="section">
+        <h2 class="section-title">Start with a ready-made template</h2>
+        <div class="template-filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Bedroom</button>
+            <button class="filter-btn">Kitchen</button>
+            <button class="filter-btn">Office</button>
+            <button class="filter-btn">Living Room</button>
+            <button class="filter-btn">Bathroom</button>
+            <button class="filter-btn">Studio</button>
+        </div>
+        <div class="templates-grid">
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🛏️</div>
+            </a>
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">💼</div>
+            </a>
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🍳</div>
+            </a>
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🛋️</div>
+            </a>
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🛏️</div>
+            </a>
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🛋️</div>
+            </a>
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🏢</div>
+            </a>
+            <a href="index-3d-yolov8.html" class="template-card">
+                <div class="template-image" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🛁</div>
+            </a>
+        </div>
+        <div class="view-all-btn">
+            <a href="index-3d-yolov8.html" class="btn-primary purple">View All Templates</a>
+        </div>
+    </section>
+
+    <!-- Made for everyone who designs spaces -->
+    <section class="section">
+        <h2 class="section-title">Made for everyone who designs spaces</h2>
+        <div class="user-types-grid">
+            <a href="index-3d-yolov8.html" class="user-type-card">
+                <div class="user-type-image" style="background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">👨‍💻</div>
+                <div class="user-type-content">
+                    <h3>Homeowners</h3>
+                </div>
+            </a>
+            <a href="index-3d-yolov8.html" class="user-type-card">
+                <div class="user-type-image" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">👩‍🎨</div>
+                <div class="user-type-content">
+                    <h3>Interior Designers</h3>
+                </div>
+            </a>
+            <a href="index-3d-yolov8.html" class="user-type-card">
+                <div class="user-type-image" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">👷</div>
+                <div class="user-type-content">
+                    <h3>Architects & Contractors</h3>
+                </div>
+            </a>
+            <a href="index-3d-yolov8.html" class="user-type-card">
+                <div class="user-type-image" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem;">👩‍💼</div>
+                <div class="user-type-content">
+                    <h3>Decor Businesses</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Your dream room is one click away -->
+    <section class="section">
+        <div class="final-cta">
+            <div class="final-cta-content">
+                <h2>Your dream room is one click away.</h2>
+                <p>Create 2D plans and 3D rooms with studio-grade precision.</p>
+                <a href="index-3d-yolov8.html" class="btn-primary purple">Start Designing</a>
+            </div>
+            <div class="final-cta-images">
+                <div class="cta-image large" style="background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🪞</div>
+                <div class="cta-image" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); display: flex; align-items: center; justify-content: center; font-size: 2rem;">🛋️</div>
+                <div class="cta-image" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); display: flex; align-items: center; justify-content: center; font-size: 2rem;">🪴</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ROOMSTUDIO</h3>
+                <p>The next-generation AI-powered 3D design platform for creating floor plans and layouts effortlessly.</p>
+                <div class="copyright">© 2024 ROOMSTUDIO. All rights reserved.</div>
+            </div>
+            <div class="footer-section">
+                <h4>Follow us</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Twitter">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                </div>
+                <h4 style="margin-top: 2rem;">Call us</h4>
+                <p style="color: white; margin-top: 0.5rem; font-size: 1rem;">+1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Landing Page</a></li>
+                    <li><a href="#">Focus Builder</a></li>
+                    <li><a href="#">Render.ai</a></li>
+                    <li><a href="#">Content</a></li>
+                    <li><a href="#">Integrations</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Use Cases</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Real Estate</a></li>
+                    <li><a href="#">Marketing</a></li>
+                    <li><a href="#">Small Business</a></li>
+                    <li><a href="#">Website & App</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Refunds</a>
+            <a href="#">Legal</a>
+            <a href="#">Site Map</a>
+        </div>
+    </footer>
+
+    <!-- jQuery and jQuery UI for before/after slider -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+    
+    <script>
+        // Template filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Before/After image comparison slider
+            var $reveal = $('.reveal');
+            $reveal.draggable({ 
+                axis: 'x',
+                containment: 'parent',
+                iframeFix: true,
+                refreshPositions: true,
+                drag: function() {
+                    var position = $(this).position();
+                    var parentWidth = $(this).parent().width();
+                    var width = (position.left / parentWidth) * 100;
+                    $('.featured').width(width + '%');
+                }
+            });
+
+            $(window).resize(function() {       
+                $reveal.css('left', $('.featured').width() + 'px');
+            });
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const templatesGrid = document.querySelector('.templates-grid');
+
+            // Template data for each category
+            const templateData = {
+                'All': [
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' }
+                ],
+                'Bedroom': [
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%)' },
+                    { emoji: '🛏️', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)' }
+                ],
+                'Kitchen': [
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fed7aa 0%, #fdba74 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fed7aa 0%, #fdba74 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)' },
+                    { emoji: '🍳', gradient: 'linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)' }
+                ],
+                'Office': [
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)' },
+                    { emoji: '💼', gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)' }
+                ],
+                'Living Room': [
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' },
+                    { emoji: '🛋️', gradient: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' }
+                ],
+                'Bathroom': [
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)' },
+                    { emoji: '🛁', gradient: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)' }
+                ],
+                'Studio': [
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%)' },
+                    { emoji: '🏢', gradient: 'linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%)' }
+                ]
+            };
+
+            function renderTemplates(category) {
+                const templates = templateData[category] || templateData['All'];
+                const currentCards = templatesGrid.querySelectorAll('.template-card');
+                
+                // Slide out existing cards
+                currentCards.forEach((card, index) => {
+                    card.classList.add('slide-out');
+                    card.style.animationDelay = `${index * 0.05}s`;
+                });
+
+                // Wait for slide-out animation to complete, then replace content
+                setTimeout(() => {
+                    // Clear existing cards
+                    templatesGrid.innerHTML = '';
+
+                    // Create new cards
+                    templates.forEach((template, index) => {
+                        const card = document.createElement('a');
+                        card.href = 'index-3d-yolov8.html';
+                        card.className = 'template-card';
+                        card.style.animationDelay = `${index * 0.05}s`;
+                        
+                        const imageDiv = document.createElement('div');
+                        imageDiv.className = 'template-image';
+                        imageDiv.style.background = template.gradient;
+                        imageDiv.style.display = 'flex';
+                        imageDiv.style.alignItems = 'center';
+                        imageDiv.style.justifyContent = 'center';
+                        imageDiv.style.fontSize = '3rem';
+                        imageDiv.textContent = template.emoji;
+                        
+                        card.appendChild(imageDiv);
+                        templatesGrid.appendChild(card);
+                    });
+
+                    // Trigger slide-in animation
+                    setTimeout(() => {
+                        const newCards = templatesGrid.querySelectorAll('.template-card');
+                        newCards.forEach(card => {
+                            card.classList.add('slide-in');
+                        });
+                    }, 50);
+                }, 400); // Wait for slide-out animation (400ms)
+            }
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.textContent.trim();
+                    renderTemplates(filter);
+                });
+            });
+
+            // Animate initial templates on page load
+            setTimeout(() => {
+                const initialCards = templatesGrid.querySelectorAll('.template-card');
+                initialCards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.05}s`;
+                    card.classList.add('slide-in');
+                });
+            }, 100);
+
+            // Scroll-triggered animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe sections
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Observe different features
+            document.querySelectorAll('.different-feature').forEach(feature => {
+                observer.observe(feature);
+            });
+
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#' && href.length > 1) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // Header scroll effect
+            let lastScroll = 0;
+            const header = document.querySelector('header');
+            
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                lastScroll = currentScroll;
+            });
+
+            // =============================================
+            // AUTH STATE CHECK
+            // =============================================
+            checkAuthState();
+        });
+
+        // Check if user is logged in and update UI
+        function checkAuthState() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userData = localStorage.getItem('user');
+            
+            const authButtons = document.getElementById('auth-buttons');
+            const userMenu = document.getElementById('user-menu');
+            const userAvatar = document.getElementById('user-avatar');
+            const dropdownAvatar = document.getElementById('dropdown-avatar');
+            const userName = document.getElementById('user-name');
+            const userEmail = document.getElementById('user-email');
+            
+            if (isLoggedIn === 'true' && userData) {
+                const user = JSON.parse(userData);
+                
+                // Hide auth buttons, show user menu
+                authButtons.style.display = 'none';
+                userMenu.style.display = 'block';
+                
+                // Set user info
+                userName.textContent = user.name || 'User';
+                userEmail.textContent = user.email || '';
+                
+                // Set avatar (use Google picture or default)
+                const avatarUrl = user.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || 'U')}&background=6366f1&color=fff`;
+                userAvatar.src = avatarUrl;
+                dropdownAvatar.src = avatarUrl;
+            } else {
+                // Show auth buttons, hide user menu
+                authButtons.style.display = 'flex';
+                userMenu.style.display = 'none';
+            }
+        }
+
+        // Toggle user dropdown
+        function toggleUserDropdown(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('user-dropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('user-dropdown');
+            const userMenu = document.getElementById('user-menu');
+            if (dropdown && !userMenu.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Logout function
+        function logout() {
+            // Clear localStorage
+            localStorage.removeItem('user');
+            localStorage.removeItem('isLoggedIn');
+            
+            // Close dropdown
+            const dropdown = document.getElementById('user-dropdown');
+            if (dropdown) dropdown.classList.remove('active');
+            
+            // Update UI
+            checkAuthState();
+            
+            // Optionally redirect to home
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
+
